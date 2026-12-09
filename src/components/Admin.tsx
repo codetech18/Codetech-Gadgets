@@ -426,7 +426,7 @@ export default function Admin({ onAddProduct, onEditProduct, onDeleteProduct, on
   const deletedCount = products.filter(product => product.listingStatus === 'deleted').length;
   const salesSummary = summarizeSales(sales);
   const pageTitle = activeSection === 'orders' ? 'Online orders' : activeSection === 'sales' ? 'Sales history' : inventoryFilter === 'all' ? 'Store overview' : inventoryFilter === 'low-stock' ? 'Low stock' : inventoryFilter === 'goodies' ? 'Goodies inventory' : inventoryFilter === 'deleted' ? 'Deleted listings' : 'Devices inventory';
-  const pageDescription = activeSection === 'orders' ? 'Review payments, contact customers, and arrange delivery after agreeing its separate fee.' : activeSection === 'sales' ? 'Your inventory sales and outside sales, all in one history. Reconcile Paystack refunds separately.' : inventoryFilter === 'deleted' ? 'Restore a listing if it was deleted by mistake.' : 'Manage the listings customers see on your storefront.';
+  const pageDescription = activeSection === 'orders' ? 'Review payments and book delivery. Lagos checkout quotes are already included in the customer’s payment.' : activeSection === 'sales' ? 'Your inventory sales and outside sales, all in one history. Reconcile Paystack refunds separately.' : inventoryFilter === 'deleted' ? 'Restore a listing if it was deleted by mistake.' : 'Manage the listings customers see on your storefront.';
   const outsideSaleProfit = outsideSale.soldPrice.trim() && outsideSale.costPrice.trim() && Number.isFinite(Number(outsideSale.soldPrice)) && Number.isFinite(Number(outsideSale.costPrice))
     ? Number(outsideSale.soldPrice) - Number(outsideSale.costPrice) : null;
   const visibleProducts = products.filter(product => {

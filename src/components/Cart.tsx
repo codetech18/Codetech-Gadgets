@@ -63,7 +63,7 @@ export default function Cart({ cart, onChangeQty, onRemove, onClear, onCheckout,
             <h3 className="font-['Manrope'] font-extrabold text-blue-950 text-lg pb-4 border-b border-slate-100 mb-4">Order summary</h3>
             <div className="space-y-3 text-sm mb-4">
               <div className="flex justify-between text-slate-500"><span>Subtotal</span><span className="font-semibold text-slate-700">₦{subtotal.toLocaleString()}</span></div>
-              <p className="text-xs leading-5 text-slate-500">Delivery fees are arranged separately. Contact us on WhatsApp to confirm delivery options or ask about your purchase.</p>
+              <p className="text-xs leading-5 text-slate-500">Choose pickup or delivery in online checkout. Lagos delivery quotes are shown before payment; delivery elsewhere is arranged with our team.</p>
             </div>
             <div className="flex justify-between items-center font-['Manrope'] font-extrabold text-blue-950 pt-3 border-t border-slate-200 mb-5">
               <span className="text-base">Items total</span>

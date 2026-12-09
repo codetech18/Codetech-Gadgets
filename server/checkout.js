@@ -17,7 +17,6 @@ export function checkoutInput(body) {
     return { productId, variantId, quantity: item.quantity };
   });
   if (items.reduce((total, item) => total + item.quantity, 0) > 20 || new Set(items.map(item => `${item.productId}:${item.variantId}`)).size !== items.length) invalid('Combine duplicate items and choose at most twenty units.');
-  if (body.deliveryFeeAcknowledged !== true && fulfillment === 'delivery') invalid('Confirm that delivery is charged separately.');
   return { customer, fulfillment, items };
 }
 
@@ -88,12 +87,12 @@ export async function completeOrder(db, reference, payment, mode) {
         });
       }
     });
-    const update = { status: stockAvailable ? 'paid' : 'paid_needs_review', paidAt: timestamp, updatedAt: FieldValue.serverTimestamp(), deliveryStatus: order.fulfillment === 'delivery' ? 'awaiting_fee_agreement' : 'store_pickup' };
+    const update = { status: stockAvailable ? 'paid' : 'paid_needs_review', paidAt: timestamp, updatedAt: FieldValue.serverTimestamp(), deliveryStatus: order.fulfillment === 'delivery' ? (order.fareCode && !order.deliveryFeeSeparate ? 'quoted' : 'awaiting_fee_agreement') : 'store_pickup' };
     transaction.update(orderRef, update);
     return { ...order, ...update };
   });
 }
 
 export function publicReceipt(order) {
-  return { reference: order.reference, status: order.status, amount: order.amount, fulfillment: order.fulfillment, deliveryStatus: order.deliveryStatus, trackingCode: order.trackingCode || null };
+  return { reference: order.reference, status: order.status, amount: order.amount, itemsAmount: order.itemsAmount ?? order.amount, deliveryFee: order.deliveryFeeSeparate ? 0 : Math.round(Number(order.deliveryFee ?? 0) * 100), fulfillment: order.fulfillment, deliveryStatus: order.deliveryStatus, trackingCode: order.trackingCode || null };
 }
